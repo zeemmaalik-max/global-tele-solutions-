@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Tele Solutions | Digital Marketing, Software & Call Center</title>
+<meta name="description" content="Global Tele Solutions: AI-driven digital marketing, software services and call center solutions that generate qualified leads.">
+<style>
+  :root{
+    --bg:#05070d; --bg2:#0b1020; --card:rgba(18,26,48,.55); --line:rgba(120,200,255,.18);
+    --cyan:#22e4ff; --violet:#8b5cf6; --mint:#5eead4; --text:#e6ecff; --muted:#9aa6c7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(34,228,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,228,255,.05) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+  #fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+  a{color:var(--cyan);text-decoration:none}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,7,13,.6);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:800;letter-spacing:.5px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:10px}
+  .logo i{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 200deg,var(--cyan),var(--violet),var(--cyan));display:inline-block;box-shadow:0 0 22px rgba(34,228,255,.5)}
+  .logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:600}
+  .logo-img{height:66px;width:auto;display:block}
+  .logo-box{height:90px;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;letter-spacing:1px;font-size:16px;color:var(--cyan);margin-bottom:16px;background:rgba(34,228,255,.04)}
+  footer .logo-img{height:84px}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav a{color:var(--muted);font-size:14px;cursor:pointer;transition:.2s}
+  nav a:hover,nav a.active{color:var(--cyan)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer}
+
+  /* BUTTONS */
+  .btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:.25s;color:#03111a}
+  .btn-main{background:linear-gradient(120deg,var(--cyan),var(--violet));box-shadow:0 10px 35px rgba(34,228,255,.25)}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 45px rgba(139,92,246,.45)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  .btn-wa{background:#25d366;color:#04140a}
+
+  /* PAGES */
+  main{padding-top:72px;position:relative;z-index:1}
+  .page{display:none;min-height:calc(100vh - 72px);padding:70px 0 90px;animation:fade .6s ease}
+  .page.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(34,228,255,.06);margin-bottom:22px}
+  h1{font-size:clamp(38px,6vw,72px);line-height:1.05;font-weight:800;letter-spacing:-1px}
+  h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.5px;margin-bottom:14px}
+  h3{font-size:20px;margin-bottom:10px}
+  .grad{background:linear-gradient(120deg,var(--cyan),var(--violet) 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18px;color:var(--muted);max-width:680px;margin:20px 0 34px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+  .section{padding:90px 0}
+  .alt{background:linear-gradient(180deg,transparent,rgba(139,92,246,.06),transparent)}
+  .hero{min-height:80vh;display:flex;align-items:center}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap}
+  .stats div{font-size:13px;color:var(--muted)}
+  .stats b{display:block;font-size:20px;color:var(--text)}
+
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;backdrop-filter:blur(10px);transition:.3s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-6px);border-color:rgba(34,228,255,.5);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .card .num{font-family:ui-monospace,monospace;color:var(--violet);font-size:13px;letter-spacing:2px}
+  .card p{color:var(--muted);font-size:15px}
+  .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(34,228,255,.2),rgba(139,92,246,.2));border:1px solid var(--line);font-size:24px;margin-bottom:18px}
+  ul.list{list-style:none;margin-top:14px}
+  ul.list li{padding:10px 0 10px 28px;position:relative;color:var(--muted);border-bottom:1px solid rgba(120,200,255,.08)}
+  ul.list li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 10px var(--cyan)}
+
+  .steps{counter-reset:s}
+  .step{position:relative;padding:30px;border-left:2px solid var(--line);margin-left:10px}
+  .step::before{content:"";position:absolute;left:-9px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+  .step b{font-family:ui-monospace,monospace;color:var(--violet);letter-spacing:2px}
+  .step h3{margin-top:6px}
+  .step p{color:var(--muted)}
+
+  .cta{background:linear-gradient(135deg,rgba(34,228,255,.12),rgba(139,92,246,.18));border:1px solid var(--line);border-radius:28px;padding:60px 40px;text-align:center}
+  .cta p{color:var(--muted);max-width:620px;margin:14px auto 30px}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+  form{display:grid;gap:14px}
+  label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+  input,select,textarea{background:rgba(5,7,13,.7);border:1px solid var(--line);color:var(--text);padding:13px 14px;border-radius:12px;font:inherit;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,228,255,.15)}
+  select option{background:#0b1020}
+  textarea{min-height:110px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:600px){.row2{grid-template-columns:1fr}}
+  .info p{color:var(--muted);margin-bottom:18px}
+  .info b{color:var(--text);display:block}
+  .phone{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card)}
+  .phone span{color:var(--muted);font-size:13px}
+
+  footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:50px 0 30px;background:rgba(5,7,13,.8)}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .foot p{color:var(--muted);font-size:14px;max-width:420px}
+  .copy{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+
+  .glow{position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(34,228,255,.16),rgba(139,92,246,.09) 40%,transparent 70%);transition:opacity .4s;opacity:0}
+  .card{transform-style:preserve-3d;will-change:transform}
+  .btn-main{position:relative;overflow:hidden}
+  .btn-main::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+  .btn-main:hover::after{left:125%}
+  nav a,.btn{position:relative;overflow:hidden}
+  .ripple{position:absolute;border-radius:50%;background:rgba(34,228,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(3);opacity:0}}
+  .sweep{position:fixed;top:0;bottom:0;left:0;width:45%;pointer-events:none;z-index:70;background:linear-gradient(90deg,transparent,rgba(34,228,255,.22),rgba(139,92,246,.28),transparent);transform:translateX(-120%);opacity:0}
+  .sweep.run{animation:sw .7s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes sw{0%{transform:translateX(-120%);opacity:1}100%{transform:translateX(260%);opacity:0}}
+  @media (prefers-reduced-motion: reduce){.sweep,.ripple{display:none}}
+  /* clients marquee */
+  .marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:rgba(18,26,48,.4);position:relative;z-index:1}
+  .marquee-track{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite}
+  .marquee-track span{font-weight:800;letter-spacing:2px;color:var(--muted);white-space:nowrap;font-size:18px}
+  .marquee-track span::before{content:"\25C6  ";color:var(--violet)}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  /* lead generation flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;margin-top:30px;padding-bottom:40px}
+  @media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
+  .flow-step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;z-index:1;backdrop-filter:blur(10px);transition:.3s}
+  .flow-step:hover{border-color:rgba(34,228,255,.6);box-shadow:0 0 30px rgba(34,228,255,.15);transform:translateY(-4px)}
+  .flow-step b{font-family:ui-monospace,monospace;color:var(--cyan);letter-spacing:2px;font-size:12px}
+  .flow-step h3{margin:8px 0 6px}
+  .flow-step p{color:var(--muted);font-size:14px}
+  .flow-bar{position:absolute;left:6%;right:6%;bottom:14px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:.35}
+  .flow-bar::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint);animation:flowdot 3.2s linear infinite}
+  @keyframes flowdot{from{left:0}to{left:calc(100% - 10px)}}
+  /* final CTA banner */
+  .cta-banner{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1020,#1b1550,#0b1020);background-size:200% 200%;animation:bgshift 8s ease infinite;border:1px solid rgba(34,228,255,.3)}
+  .cta-banner::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(34,228,255,.12),transparent 60%);animation:spin 14s linear infinite;pointer-events:none}
+  .cta-banner > *{position:relative}
+  @keyframes bgshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .float-wa{position:fixed;right:22px;bottom:22px;z-index:60;background:#25d366;color:#04140a;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(37,211,102,.4);font-size:14px}
+  .float-wa:hover{transform:scale(1.05)}
+
+  .toggle{display:none}
+  @media(max-width:860px){
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:rgba(5,7,13,.97);padding:20px 24px;gap:16px;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    .section{padding:60px 0}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="glow" id="glow"></div>
+<div class="sweep" id="sweep"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo" onclick="go('home')"><img src="logo.svg" alt="Global Tele Solutions" class="logo-img"></div>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a data-go="home">Home</a></li>
+        <li><a data-go="digital-marketing">Digital Marketing</a></li>
+        <li><a data-go="software-services">Software</a></li>
+        <li><a data-go="call-center">Call Center</a></li>
+        <li><a data-go="clients">Clients</a></li>
+        <li><a data-go="how-we-work">How We Work</a></li>
+        <li><a data-go="about">About</a></li>
+        <li><a data-go="contact" class="btn btn-main" style="color:#03111a;padding:9px 18px">Get Leads Now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page" data-page="home">
+  <div class="wrap hero">
+    <div>
+      <h1 style="font-size:clamp(34px,4.6vw,56px)">From First Click to Final Call, We <span class="grad">Turn Interest Into Income</span></h1>
+      <p class="lead">Global Tele Solutions connects businesses with digital growth. We combine digital marketing, software services and call center solutions under one roof, so every click, call and conversation moves toward revenue.</p>
+      <div class="btns">
+        <button class="btn btn-main" onclick="go('contact')">Start Generating Leads</button>
+        <button class="btn btn-ghost" onclick="go('digital-marketing')">Explore Services</button>
+      </div>
+      <div class="stats">
+        <div><b>3</b>Integrated service lines</div>
+        <div><b>1</b>Accountable partner</div>
+        <div><b>Lead</b>Generation at the core</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Home continuation appended into home page -->
+<section class="page" data-page="home-more">
+  <div class="marquee" aria-label="Our clients"><div class="marquee-track" id="marqueeTrack"></div></div>
+  <div class="wrap section" style="padding-bottom:0">
+    <span class="eyebrow">Lead Generation Flow</span>
+    <h2>From Attention to <span class="grad">Action</span></h2>
+    <p class="sub">Every service we run feeds one pipeline: attract, capture, qualify and convert.</p>
+    <div class="flow">
+      <div class="flow-bar"></div>
+      <div class="flow-step"><b>01</b><h3>Attract</h3><p>Digital marketing brings the right audience to your brand.</p></div>
+      <div class="flow-step"><b>02</b><h3>Capture</h3><p>Websites and forms collect every interested visitor.</p></div>
+      <div class="flow-step"><b>03</b><h3>Qualify</h3><p>Our call team confirms who is a serious buyer.</p></div>
+      <div class="flow-step"><b>04</b><h3>Convert</h3><p>Booked meetings and follow-ups turn leads into clients.</p></div>
+    </div>
+  </div>
+  <div class="wrap section">
+    <span class="eyebrow">Our Core Services</span>
+    <h2>Three Services. <span class="grad">One Growth Engine.</span></h2>
+    <p class="sub">Each service works on its own and gets stronger when combined with the others.</p>
+    <div class="grid">
+      <div class="card" onclick="go('digital-marketing')" style="cursor:pointer"><div class="icon">📈</div><div class="num">01</div><h3>Digital Marketing</h3><p>Visibility, targeted audiences and lead generation with performance reporting.</p></div>
+      <div class="card" onclick="go('software-services')" style="cursor:pointer"><div class="icon">⚙️</div><div class="num">02</div><h3>Software Services</h3><p>Websites, custom software and apps that streamline operations and improve experience.</p></div>
+      <div class="card" onclick="go('call-center')" style="cursor:pointer"><div class="icon">🎧</div><div class="num">03</div><h3>Call Center Solutions</h3><p>Inbound support, outbound follow-ups, lead qualification and appointment setting.</p></div>
+    </div>
+  </div>
+  <div class="wrap section alt">
+    <span class="eyebrow">How We Work</span>
+    <h2>Discover. Plan. Deliver. <span class="grad">Improve.</span></h2>
+    <p class="sub">A clear, measurable process keeps projects organised and communication transparent.</p>
+    <div class="grid">
+      <div class="card"><div class="num">01</div><h3>Discover</h3><p>Understand your business, audience and desired outcomes.</p></div>
+      <div class="card"><div class="num">02</div><h3>Plan</h3><p>Define scope, priorities, delivery approach and success measures.</p></div>
+      <div class="card"><div class="num">03</div><h3>Deliver</h3><p>Execute with regular communication and coordination.</p></div>
+      <div class="card"><div class="num">04</div><h3>Improve</h3><p>Review performance, gather feedback and optimise.</p></div>
+    </div>
+  </div>
+  <div class="wrap section">
+    <div class="cta cta-banner">
+      <span class="eyebrow">Ready When You Are</span>
+      <h2>Let's Discuss Your <span class="grad">Growth Plan</span></h2>
+      <p>Tell us your goals. We will recommend the practical mix of marketing, technology and customer communication to deliver them.</p>
+      <div class="btns" style="justify-content:center">
+        <button class="btn btn-main" onclick="go('contact')">Book a Discussion</button>
+        <a class="btn btn-wa" href="https://wa.me/923432811994" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL MARKETING -->
+<section class="page" data-page="digital-marketing">
+  <div class="wrap section" style="padding-top:20px">
+    <span class="eyebrow">01 · Digital Marketing</span>
+    <h1>Build Visibility. <span class="grad">Generate Demand.</span></h1>
+    <p class="lead">Attract relevant audiences and turn online attention into business opportunities, with lead generation as the main goal of every campaign.</p>
+    <div class="btns"><button class="btn btn-main" onclick="go('contact')">Get a Free Strategy Call</button></div>
+  </div>
+  <div class="wrap section">
+    <div class="grid">
+      <div class="card"><div class="icon">💬</div><h3>Social Media Strategy & Management</h3><p>Planned content, community engagement and consistent brand presence.</p></div>
+      <div class="card"><div class="icon">✍️</div><h3>Content & Creative Campaigns</h3><p>Content planning and creative campaigns that speak to your audience.</p></div>
+      <div class="card"><div class="icon">🔎</div><h3>Search Engine Optimisation</h3><p>SEO that brings the right visitors to your site, month after month.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Paid Advertising</h3><p>Paid campaign management focused on cost-efficient results.</p></div>
+      <div class="card"><div class="icon">🧲</div><h3>Lead Generation</h3><p>Capture, qualify and route leads to your sales team.</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Performance Reporting</h3><p>Clear reports showing what is working and what to improve next.</p></div>
+    </div>
+  </div>
+  <div class="wrap section"><div class="cta"><h2>Ready to Fill Your <span class="grad">Pipeline?</span></h2><p>Share your goals and we will propose a lead generation plan.</p><div class="btns" style="justify-content:center"><button class="btn btn-main" onclick="go('contact')">Start Now</button></div></div></div>
+</section>
+
+<!-- SOFTWARE -->
+<section class="page" data-page="software-services">
+  <div class="wrap section" style="padding-top:20px">
+    <span class="eyebrow">02 · Software Services</span>
+    <h1>Technology That <span class="grad">Works Harder</span></h1>
+    <p class="lead">Use technology to streamline operations and create better digital experiences for your customers and your team.</p>
+    <div class="btns"><button class="btn btn-main" onclick="go('contact')">Discuss Your Project</button></div>
+  </div>
+  <div class="wrap section">
+    <div class="grid">
+      <div class="card"><div class="icon">🌐</div><h3>Website Design & Development</h3><p>Fast, responsive websites built to convert visitors into leads.</p></div>
+      <div class="card"><div class="icon">🧩</div><h3>Custom Business Software</h3><p>Tailored solutions shaped around how your business actually runs.</p></div>
+      <div class="card"><div class="icon">📱</div><h3>Web & Mobile Apps</h3><p>Applications for web and mobile with a focus on user experience.</p></div>
+      <div class="card"><div class="icon">🛒</div><h3>E-commerce & Integrations</h3><p>Online stores and integrations that connect your systems.</p></div>
+      <div class="card"><div class="icon">🛠️</div><h3>Maintenance & Enhancements</h3><p>Ongoing support, updates and improvements after launch.</p></div>
+    </div>
+  </div>
+  <div class="wrap section"><div class="cta"><h2>Build Something <span class="grad">Future-Ready</span></h2><p>Tell us what you want to build and we will scope it with you.</p><div class="btns" style="justify-content:center"><button class="btn btn-main" onclick="go('contact')">Start a Project</button></div></div></div>
+</section>
+
+<!-- CALL CENTER -->
+<section class="page" data-page="call-center">
+  <div class="wrap section" style="padding-top:20px">
+    <span class="eyebrow">03 · Call Center Solutions</span>
+    <h1>Every Conversation <span class="grad">Counts</span></h1>
+    <p class="lead">Support customer relationships and business operations through structured, measurable communication.</p>
+    <div class="btns"><button class="btn btn-main" onclick="go('contact')">Talk to Our Team</button></div>
+  </div>
+  <div class="wrap section">
+    <div class="grid">
+      <div class="card"><div class="icon">📥</div><h3>Inbound Customer Support</h3><p>Helpful, prompt responses to customer queries.</p></div>
+      <div class="card"><div class="icon">📤</div><h3>Outbound Calling & Follow-ups</h3><p>Timely follow-ups that keep prospects warm.</p></div>
+      <div class="card"><div class="icon">✅</div><h3>Lead Qualification</h3><p>Identify serious buyers so your sales team focuses on the right leads.</p></div>
+      <div class="card"><div class="icon">📅</div><h3>Appointment Setting</h3><p>Booked meetings delivered to your calendar.</p></div>
+      <div class="card"><div class="icon">🗂️</div><h3>Helpdesk & Contact Handling</h3><p>Structured helpdesk support with reporting on every interaction.</p></div>
+    </div>
+  </div>
+  <div class="wrap section"><div class="cta"><h2>More Qualified <span class="grad">Conversations</span></h2><p>Let's design a calling process that matches your sales and support goals.</p><div class="btns" style="justify-content:center"><button class="btn btn-main" onclick="go('contact')">Get Started</button></div></div></div>
+</section>
+
+<!-- CLIENTS & PARTNERS -->
+<section class="page" data-page="clients">
+  <div class="wrap section" style="padding-top:20px">
+    <span class="eyebrow">Clients</span>
+    <h1>Trusted by <span class="grad">Growing Brands</span></h1>
+    <p class="lead">Businesses and partners we work with across digital marketing, software and customer communication.</p>
+  </div>
+  <div class="wrap section" style="padding-top:0">
+    <h2>Our Clients</h2>
+    <div class="grid" id="clientGrid"></div>
+  </div>
+  <div class="wrap section"><div class="cta"><h2>Join Our <span class="grad">Client List</span></h2><p>Let's build your success story together.</p><div class="btns" style="justify-content:center"><button class="btn btn-main" onclick="go('contact')">Become a Client</button></div></div></div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="page" data-page="how-we-work">
+  <div class="wrap section" style="padding-top:20px">
+    <span class="eyebrow">Our Process</span>
+    <h1>Structured. Transparent. <span class="grad">Measurable.</span></h1>
+    <p class="lead">Strong service delivery starts with a clear understanding of your goals.</p>
+  </div>
+  <div class="wrap section steps">
+    <div class="step"><b>01</b><h3>Discover</h3><p>Understand your business, audience, requirements and desired outcomes.</p></div>
+    <div class="step"><b>02</b><h3>Plan</h3><p>Define the scope, priorities, delivery approach and success measures.</p></div>
+    <div class="step"><b>03</b><h3>Deliver</h3><p>Execute the agreed work with regular communication and coordination.</p></div>
+    <div class="step"><b>04</b><h3>Improve</h3><p>Review performance, gather feedback and identify opportunities to optimise.</p></div>
+  </div>
+  <div class="wrap section alt">
+    <span class="eyebrow">Why Work With Us</span>
+    <h2>Why <span class="grad">Global Tele Solutions</span></h2>
+    <div class="grid" style="margin-top:30px">
+      <div class="card"><h3>Integrated Offering</h3><p>Digital marketing, technology and customer communication in one service partner.</p></div>
+      <div class="card"><h3>Business-Focused Thinking</h3><p>Solutions shaped around business needs, customer experience and operational priorities.</p></div>
+      <div class="card"><h3>Flexible Engagement</h3><p>Services scoped according to project requirements and operating needs.</p></div>
+      <div class="card"><h3>Accountability</h3><p>A collaborative approach with agreed responsibilities, progress updates and service reviews.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" data-page="about">
+  <div class="wrap section" style="padding-top:20px">
+    <span class="eyebrow">About Us</span>
+    <h1>An Extension of <span class="grad">Your Team</span></h1>
+    <p class="lead">Global Tele Solutions is a Pakistan-based business services company. We help organisations build their brands, improve the way they use technology and communicate more effectively with customers.</p>
+  </div>
+  <div class="wrap section">
+    <div class="grid">
+      <div class="card"><h3>Our Mission</h3><p>Work as an extension of our clients' teams: understand objectives, recommend practical solutions and deliver with professionalism and responsiveness.</p></div>
+      <div class="card"><h3>Our Commitment</h3><p>Professional, long-term working relationships built on clear communication, respect for client requirements and a practical focus on quality.</p></div>
+      <div class="card"><h3>Responsible Customer Handling</h3><p>Customer interactions are handled with care, transparency and continuous improvement.</p></div>
+    </div>
+  </div>
+  <div class="wrap section"><div class="cta"><h2>Let's Work <span class="grad">Together</span></h2><p>Connect with our team to discuss how we can support your business.</p><div class="btns" style="justify-content:center"><button class="btn btn-main" onclick="go('contact')">Contact Us</button></div></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" data-page="contact">
+  <div class="wrap section" style="padding-top:20px">
+    <span class="eyebrow">Get In Touch</span>
+    <h1>Let's Generate <span class="grad">Your Next Lead</span></h1>
+    <p class="lead">Share a few details and we will reply on WhatsApp with next steps.</p>
+  </div>
+  <div class="wrap section contact-grid" style="padding-top:0">
+    <div class="info">
+      <div class="phone"><div><b>Pakistan Office (WhatsApp)</b><span>+92 343 2811994</span></div><a class="btn btn-wa" href="https://wa.me/923432811994" target="_blank" rel="noopener">Chat</a></div>
+      <div class="phone"><div><b>International (WhatsApp)</b><span>+1 914 344 8405</span></div><a class="btn btn-wa" href="https://wa.me/19143448405" target="_blank" rel="noopener">Chat</a></div>
+      <div class="card" style="margin-top:20px">
+        <h3>Office Address</h3>
+        <p>16-C, 8th Commercial Lane, Khayaban-e-Ittehad<br>DHA Phase 6, Karachi, Pakistan</p>
+      </div>
+    </div>
+    <div class="card">
+      <form id="leadForm" onsubmit="sendLead(event)">
+        <div class="row2">
+          <label>Full Name *<input name="name" required placeholder="Your name"></label>
+          <label>Company<input name="company" placeholder="Company name"></label>
+        </div>
+        <div class="row2">
+          <label>Phone / WhatsApp *<input name="phone" required placeholder="+92 ..."></label>
+          <label>Email<input name="email" type="email" placeholder="you@company.com"></label>
+        </div>
+        <label>I am interested in
+          <select name="service">
+            <option>Digital Marketing</option>
+            <option>Software Services</option>
+            <option>Call Center Solutions</option>
+            <option>Multiple Services</option>
+          </select>
+        </label>
+        <label>Tell us about your goals
+          <textarea name="message" placeholder="What do you want to achieve?"></textarea>
+        </label>
+        <button class="btn btn-main" type="submit">Send via WhatsApp</button>
+        <p style="font-size:12px;color:var(--muted)">Your message opens in WhatsApp so you can send it directly to our team.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo"><img src="logo.svg" alt="Global Tele Solutions" class="logo-img"></div>
+      <p style="margin-top:14px">Connecting businesses with digital growth through digital marketing, software services and call center solutions.</p>
+    </div>
+    <div>
+      <p><b style="color:var(--text)">Quick Links</b></p>
+      <p><a onclick="go('digital-marketing')" style="cursor:pointer">Digital Marketing</a><br><a onclick="go('software-services')" style="cursor:pointer">Software Services</a><br><a onclick="go('call-center')" style="cursor:pointer">Call Center</a><br><a onclick="go('about')" style="cursor:pointer">About</a><br><a onclick="go('contact')" style="cursor:pointer">Contact</a></p>
+    </div>
+    <div>
+      <p><b style="color:var(--text)">Contact</b></p>
+      <p>+92 343 2811994<br>+1 914 344 8405<br>DHA Phase 6, Karachi</p>
+    </div>
+  </div>
+  <div class="wrap copy">© <span id="yr"></span> Global Tele Solutions. All rights reserved. · globaltelesolutions.net</div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/923432811994?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20Global%20Tele%20Solutions" target="_blank" rel="noopener">WhatsApp Us</a>
+
+<script>
+  // Page routing (hash-based, works without a server)
+  const pages = ['home','digital-marketing','software-services','call-center','clients','how-we-work','about','contact'];
+
+  // ==== EDIT THESE LISTS: replace placeholder names and add logos later ====
+  const CLIENTS = [
+    {name:'THInnovations', note:'Client'},
+    {name:'Tamar Weinberg Global Inc', note:'Client'},
+    {name:'TA Solutions', note:'Client'},
+    {name:'Prepclerk', note:'Client'},
+    {name:'Tamar Essences', note:'Client'},
+    {name:'Concerigency', note:'Client'},
+    {name:'Broadview Ventures', note:'Client'},
+    {name:'Tamar Weinberg Publishing', note:'Client'},
+    {name:'Next Wave AI', note:'Client'},
+    {name:'AK Tech', note:'Client'}
+  ];
+  function renderLogos(id,list){
+    document.getElementById(id).innerHTML = list.map(i=>`<div class="card"><div class="logo-box">${i.name}</div><p>${i.note}</p></div>`).join('');
+  }
+  renderLogos('clientGrid', CLIENTS);
+  // Clients marquee (names repeated twice for a seamless loop)
+  (function(){
+    const items = CLIENTS.map(c=>`<span>${c.name}</span>`).join('');
+    document.getElementById('marqueeTrack').innerHTML = items + items;
+  })();
+  function go(name){
+    if(!pages.includes(name)) name='home';
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+    const target = document.querySelector('[data-page="'+name+'"]');
+    target.classList.add('show');
+    // Home also shows the continuation sections
+    if(name==='home') document.querySelector('[data-page="home-more"]').classList.add('show');
+    document.querySelectorAll('nav a[data-go]').forEach(a=>a.classList.toggle('active',a.dataset.go===name));
+    document.getElementById('menu').classList.remove('open');
+    try{ history.replaceState(null,'','#'+name); }catch(err){ /* sandboxed preview: URL update not allowed, navigation still works */ }
+    window.scrollTo({top:0,behavior:'instant'});
+    // page-change sweep
+    const sw=document.getElementById('sweep');
+    sw.classList.remove('run'); void sw.offsetWidth; sw.classList.add('run');
+  }
+  // Click ripple on tabs, nav links and buttons
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('a,button');
+    if(!t) return;
+    const r=t.getBoundingClientRect();
+    const d=Math.max(r.width,r.height)*1.2;
+    const s=document.createElement('span');
+    s.className='ripple';
+    s.style.width=s.style.height=d+'px';
+    s.style.left=(e.clientX-r.left-d/2)+'px';
+    s.style.top=(e.clientY-r.top-d/2)+'px';
+    t.appendChild(s);
+    setTimeout(()=>s.remove(),650);
+  });
+  document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.go)));
+  window.addEventListener('load',()=>go((location.hash||'').slice(1)||'home'));
+  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Lead form -> prefilled WhatsApp message (no backend needed)
+  function sendLead(e){
+    e.preventDefault();
+    const f=new FormData(e.target);
+    const text=`New lead from website\nName: ${f.get('name')}\nCompany: ${f.get('company')||'-'}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')||'-'}\nInterested in: ${f.get('service')}\nGoals: ${f.get('message')||'-'}`;
+    window.open('https://wa.me/923432811994?text='+encodeURIComponent(text),'_blank');
+  }
+
+  // Futuristic particle network background
+  const c=document.getElementById('fx'),x=c.getContext('2d');
+  let W,H,pts=[];
+  let mx=-999,my=-999;
+  const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(fine && !reduce){
+    const glow=document.getElementById('glow');
+    addEventListener('mousemove',e=>{
+      mx=e.clientX;my=e.clientY;
+      glow.style.left=mx+'px';glow.style.top=my+'px';glow.style.opacity=1;
+    });
+    document.addEventListener('mouseleave',()=>{glow.style.opacity=0;mx=my=-999;});
+    // 3D tilt on cards that follows the cursor
+    document.addEventListener('mousemove',e=>{
+      const card=e.target.closest&&e.target.closest('.card');
+      document.querySelectorAll('.card.tilting').forEach(c=>{if(c!==card){c.classList.remove('tilting');c.style.transform='';}});
+      if(!card) return;
+      card.classList.add('tilting');
+      const r=card.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`perspective(900px) rotateX(${(-py*8).toFixed(2)}deg) rotateY(${(px*10).toFixed(2)}deg) translateY(-6px)`;
+    });
+    // Magnetic buttons
+    document.querySelectorAll('.btn-main').forEach(b=>{
+      b.addEventListener('mousemove',e=>{
+        const r=b.getBoundingClientRect();
+        b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*10}px,${((e.clientY-r.top)/r.height-.5)*6}px)`;
+      });
+      b.addEventListener('mouseleave',()=>{b.style.transform='';});
+    });
+  }
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;pts=Array.from({length:Math.min(90,Math.floor(W*H/18000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      // particles gently move away from the cursor
+      const dx=p.x-mx,dy=p.y-my,dd=Math.hypot(dx,dy);
+      if(dd<140 && dd>0){p.x+=dx/dd*1.2;p.y+=dy/dd*1.2;}
+      x.beginPath();x.arc(p.x,p.y,1.6,0,6.283);x.fillStyle='rgba(34,228,255,.8)';x.fill();}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){x.strokeStyle='rgba(139,92,246,'+(1-d/130)*.35+')';x.lineWidth=.6;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
+    }
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize',resize);resize();draw();
+</script>
+</body>
+</html>
