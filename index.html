@@ -25,6 +25,9 @@
   .logo i{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 200deg,var(--cyan),var(--violet),var(--cyan));display:inline-block;box-shadow:0 0 22px rgba(34,228,255,.5)}
   .logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:600}
   .logo-img{height:66px;width:auto;display:block}
+  .logo{position:relative;cursor:pointer}
+  .spark{position:absolute;left:50%;top:50%;width:12px;height:12px;pointer-events:none;background:linear-gradient(135deg,#22e4ff,#8b5cf6);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:sparkFly .9s ease-out forwards;z-index:5}
+  @keyframes sparkFly{0%{transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:1}60%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(180deg);opacity:0}}
   .logo-box{height:90px;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;letter-spacing:1px;font-size:16px;color:var(--cyan);margin-bottom:16px;background:rgba(34,228,255,.04)}
   footer .logo-img{height:84px}
   nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
@@ -138,15 +141,102 @@
   .cta-banner > *{position:relative}
   @keyframes bgshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .float-wa{position:fixed;right:22px;bottom:22px;z-index:60;background:#25d366;color:#04140a;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(37,211,102,.4);font-size:14px}
+  /* services dropdown with floating bubbles */
+  .svc-li{position:relative}
+  .svc-toggle{cursor:pointer;color:var(--muted);font-size:14px;user-select:none;transition:color .2s}
+  .svc-toggle:hover,.svc-li.open .svc-toggle{color:var(--cyan)}
+  .svc-bubbles{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:flex;gap:18px;padding-top:22px;width:max-content;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+  .svc-li.open .svc-bubbles{opacity:1;visibility:visible}
+  .bubble{width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 30% 30%,rgba(34,228,255,.28),rgba(18,26,48,.92) 70%);border:1px solid var(--line);color:var(--text);font:700 12px/1.2 "Segoe UI",Inter,Arial,sans-serif;text-align:center;padding:10px;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(34,228,255,.15);opacity:0;translate:0 16px;transition:opacity .35s ease,translate .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;animation:floaty 4s ease-in-out infinite}
+  .bubble span{font-size:26px}
+  .bubble:hover{border-color:var(--cyan);box-shadow:0 14px 40px rgba(139,92,246,.45),0 0 30px rgba(34,228,255,.3)}
+  .svc-li.open .bubble{opacity:1;translate:0 0}
+  .svc-li.open .b1{transition-delay:.05s}
+  .svc-li.open .b2{transition-delay:.13s}
+  .svc-li.open .b3{transition-delay:.21s}
+  .b2{animation-delay:-1.3s}
+  .b3{animation-delay:-2.6s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @media (max-width:860px){
+    .svc-bubbles{position:static;transform:none;width:100%;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:0;max-height:0;overflow:hidden;opacity:1;visibility:visible;transition:max-height .5s ease,padding .5s ease}
+    .svc-li.open .svc-bubbles{max-height:420px;padding-top:14px}
+    .bubble{width:96px;height:96px;font-size:11px}
+    .bubble span{font-size:22px}
+  }
+  /* mobile menu: orbs travel clockwise on one circle */
+  @keyframes ringPath{0%{transform:translate(128.0px,0.0px)}4%{transform:translate(123.6px,33.1px)}8%{transform:translate(110.9px,64.0px)}12%{transform:translate(90.5px,90.5px)}16%{transform:translate(64.0px,110.9px)}20%{transform:translate(33.1px,123.6px)}25%{transform:translate(0.0px,128.0px)}29%{transform:translate(-33.1px,123.6px)}33%{transform:translate(-64.0px,110.9px)}37%{transform:translate(-90.5px,90.5px)}41%{transform:translate(-110.9px,64.0px)}45%{transform:translate(-123.6px,33.1px)}50%{transform:translate(-128.0px,0.0px)}54%{transform:translate(-123.6px,-33.1px)}58%{transform:translate(-110.9px,-64.0px)}62%{transform:translate(-90.5px,-90.5px)}66%{transform:translate(-64.0px,-110.9px)}70%{transform:translate(-33.1px,-123.6px)}75%{transform:translate(-0.0px,-128.0px)}79%{transform:translate(33.1px,-123.6px)}83%{transform:translate(64.0px,-110.9px)}87%{transform:translate(90.5px,-90.5px)}91%{transform:translate(110.9px,-64.0px)}95%{transform:translate(123.6px,-33.1px)}100%{transform:translate(128px,0px)}}
+  body.menu-open .float-wa{opacity:0;pointer-events:none}
+  .float-wa{transition:opacity .3s;position:fixed;right:22px;bottom:22px;z-index:60;background:#25d366;color:#04140a;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(37,211,102,.4);font-size:14px}
   .float-wa:hover{transform:scale(1.05)}
 
   .toggle{display:none}
-  @media(max-width:860px){
-    .menu-btn{display:block}
-    nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:rgba(5,7,13,.97);padding:20px 24px;gap:16px;border-bottom:1px solid var(--line)}
-    nav ul.open{display:flex}
-    .section{padding:60px 0}
+  @media(min-width:0px){
+    .menu-btn{display:block;margin-left:auto}
+    nav ul{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:rgba(5,7,13,.97);padding:0 24px;gap:16px;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-14px);transition:max-height .5s cubic-bezier(.2,.8,.2,1),padding .5s ease,opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s}
+    nav ul.open{max-height:520px;opacity:1;visibility:visible;transform:none;padding:20px 24px}
+    nav ul li{opacity:0;transform:translateX(-16px);transition:opacity .35s ease,transform .4s ease}
+    nav ul.open li{opacity:1;transform:none}
+    nav ul.open li:nth-child(1){transition-delay:.08s}
+    nav ul.open li:nth-child(2){transition-delay:.14s}
+    nav ul.open li:nth-child(3){transition-delay:.20s}
+    nav ul.open li:nth-child(4){transition-delay:.26s}
+    nav ul.open li:nth-child(5){transition-delay:.32s}
+    nav ul.open li:nth-child(6){transition-delay:.38s}
+    nav ul.open li:nth-child(7){transition-delay:.44s}
+    .menu-btn{transition:transform .35s ease,background .3s ease}
+    .menu-btn.active{transform:rotate(90deg);background:rgba(34,228,255,.12)}
+    /* mobile menu links as floating bubbles */
+    nav ul{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}
+    nav ul li.svc-li{display:contents}
+    nav ul li > a:not(.btn){display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:radial-gradient(circle at 30% 30%,rgba(34,228,255,.22),rgba(18,26,48,.92) 75%);color:var(--text);font-weight:700;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 18px rgba(34,228,255,.12);animation:floaty 4s ease-in-out infinite}
+    nav ul li:nth-child(2n) > a:not(.btn){animation-duration:4.6s;animation-delay:-1.6s}
+    nav ul li:nth-child(3n) > a:not(.btn){animation-duration:5.2s;animation-delay:-2.8s}
+    nav ul li > a.svc-toggle{color:var(--text)}
+    nav ul li > a:not(.btn):hover{border-color:var(--cyan);color:var(--cyan)}
+    nav ul .svc-bubbles{width:100%;order:2}
+    nav ul .bubble{width:96px;height:96px}
+    /* futuristic fullscreen menu: floating orbs */
+    nav ul{position:fixed;top:72px;left:0;right:0;bottom:0;height:calc(100vh - 72px);align-content:center;justify-content:center;gap:26px 22px;padding:24px;border:none;background:radial-gradient(circle at 50% 40%,rgba(34,228,255,.12),transparent 55%),#05070d;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow-y:auto}
+    nav ul.open{max-height:none;padding:24px}
+    nav ul li > a:not(.btn){width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:11px;line-height:1.25;border:1px solid rgba(34,228,255,.4);background:radial-gradient(circle at 30% 25%,rgba(34,228,255,.38),rgba(139,92,246,.2) 48%,rgba(10,14,30,.92) 78%);box-shadow:0 0 30px rgba(34,228,255,.25),inset 0 0 22px rgba(139,92,246,.28);overflow:visible;position:relative;animation:floaty 4.2s ease-in-out infinite}
+    nav ul li > a:not(.btn)::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(34,228,255,.35);animation:spin 14s linear infinite;pointer-events:none}
+    nav ul li:nth-child(1) > a:not(.btn){margin-top:-40px}
+    nav ul li:nth-child(2) > a:not(.btn){margin-left:34px;margin-top:20px;animation-duration:5s;animation-delay:-1.2s}
+    nav ul li:nth-child(3) > a:not(.btn){margin-right:26px;animation-duration:4.6s;animation-delay:-2.4s}
+    nav ul li:nth-child(4) > a:not(.btn){margin-top:18px;animation-duration:5.4s;animation-delay:-.6s}
+    nav ul li:nth-child(5) > a:not(.btn){margin-left:-18px;animation-duration:4.8s;animation-delay:-3.1s}
+    nav ul li:nth-child(6) > a:not(.btn){margin-top:-10px;animation-duration:5.6s;animation-delay:-1.8s}
+    nav ul li:nth-child(7) > a.btn{margin-top:10px;padding:14px 24px;box-shadow:0 0 28px rgba(139,92,246,.45)}
+    nav ul li > a.svc-toggle{font-size:13px}
+    nav ul .svc-bubbles{gap:16px;padding-top:10px}
+    /* orbs travel around small circles instead of sitting in a line */
+    @keyframes orbitA{0%{transform:translate(12px,0)}25%{transform:translate(0,12px)}50%{transform:translate(-12px,0)}75%{transform:translate(0,-12px)}100%{transform:translate(12px,0)}}
+    @keyframes orbitB{0%{transform:translate(-16px,0)}25%{transform:translate(0,-16px)}50%{transform:translate(16px,0)}75%{transform:translate(0,16px)}100%{transform:translate(-16px,0)}}
+    nav ul li > a:not(.btn){animation:orbitA 7s linear infinite}
+    nav ul li:nth-child(2n) > a:not(.btn){animation:orbitB 9s linear infinite;animation-delay:-2s}
+    nav ul li:nth-child(3n) > a:not(.btn){animation:orbitA 8s linear infinite;animation-delay:-4s}
+    nav ul li:nth-child(5) > a:not(.btn){animation:orbitB 10s linear infinite;animation-delay:-6s}
+    /* ring layout: every orb sits on one circle and follows the one before it (clockwise) */
+    nav ul li.svc-li{display:block;position:absolute}
+    nav ul li{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;animation:ringPath 16s linear infinite}
+    nav ul li:nth-child(1){animation-delay:0s}
+    nav ul li:nth-child(2){animation-delay:-3.2s}
+    nav ul li:nth-child(3){animation-delay:-6.4s}
+    nav ul li:nth-child(4){animation-delay:-9.6s}
+    nav ul li:nth-child(5){animation-delay:-12.8s}
+    nav ul li:nth-child(6){position:absolute;left:50%;top:auto;bottom:36px;width:auto;height:auto;margin:0;animation:none;transform:translateX(-50%)}
+    nav ul.open li:nth-child(6){transform:translateX(-50%)}
+    nav ul li > a:not(.btn){margin:0 !important;width:92px;height:92px;animation:floaty 4s ease-in-out infinite}
+    nav ul .svc-bubbles{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-height:none;overflow:visible;flex-wrap:nowrap;padding-top:12px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+    nav ul li.svc-li.open .svc-bubbles{opacity:1;visibility:visible;max-height:none;padding-top:12px}
+    nav ul .bubble{width:80px;height:80px;font-size:10px}
+    nav ul .bubble span{font-size:18px}
+    /* hovering any orb freezes the whole ring so it can be tapped or read */
+    nav ul:has(li:hover) li{animation-play-state:paused}
+    nav ul:has(li:hover) li > a:not(.btn){animation-play-state:paused}
+    nav ul li > a:not(.btn){transition:scale .3s ease,box-shadow .3s}
+    nav ul li > a:not(.btn):hover{scale:1.08;box-shadow:0 0 40px rgba(34,228,255,.45),inset 0 0 22px rgba(139,92,246,.35)}
+    @media(max-width:860px){.section{padding:60px 0}}
   }
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -158,14 +248,19 @@
 
 <header>
   <div class="wrap nav">
-    <div class="logo" onclick="go('home')"><img src="logo.svg" alt="Global Tele Solutions" class="logo-img"></div>
-    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+    <div class="logo" onclick="go('home');sparkle(this)"><img src="logo.svg" alt="Global Tele Solutions" class="logo-img"></div>
+    <button class="menu-btn" onclick="this.classList.toggle('active');document.getElementById('menu').classList.toggle('open');document.body.classList.toggle('menu-open')" aria-label="Menu">☰</button>
     <nav>
       <ul id="menu">
         <li><a data-go="home">Home</a></li>
-        <li><a data-go="digital-marketing">Digital Marketing</a></li>
-        <li><a data-go="software-services">Software</a></li>
-        <li><a data-go="call-center">Call Center</a></li>
+        <li class="svc-li">
+          <a class="svc-toggle" onclick="toggleSvc(event)">Services ▾</a>
+          <div class="svc-bubbles">
+            <button class="bubble b1" data-go="digital-marketing"><span>📈</span>Digital Marketing</button>
+            <button class="bubble b2" data-go="software-services"><span>⚙️</span>Software</button>
+            <button class="bubble b3" data-go="call-center"><span>🎧</span>Call Center</button>
+          </div>
+        </li>
         <li><a data-go="clients">Clients</a></li>
         <li><a data-go="how-we-work">How We Work</a></li>
         <li><a data-go="about">About</a></li>
@@ -463,11 +558,36 @@
     if(name==='home') document.querySelector('[data-page="home-more"]').classList.add('show');
     document.querySelectorAll('nav a[data-go]').forEach(a=>a.classList.toggle('active',a.dataset.go===name));
     document.getElementById('menu').classList.remove('open');
+    document.querySelector('.menu-btn').classList.remove('active');
+    document.body.classList.remove('menu-open');
+    document.querySelectorAll('.svc-li.open').forEach(l=>l.classList.remove('open'));
     try{ history.replaceState(null,'','#'+name); }catch(err){ /* sandboxed preview: URL update not allowed, navigation still works */ }
     window.scrollTo({top:0,behavior:'instant'});
     // page-change sweep
     const sw=document.getElementById('sweep');
     sw.classList.remove('run'); void sw.offsetWidth; sw.classList.add('run');
+  }
+  // Services dropdown: toggle on click, close when clicking outside
+  function toggleSvc(e){
+    e.preventDefault(); e.stopPropagation();
+    document.querySelector('.svc-li').classList.toggle('open');
+  }
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.svc-li')) document.querySelectorAll('.svc-li.open').forEach(l=>l.classList.remove('open'));
+  });
+  // Sparkle burst on logo click
+  function sparkle(el){
+    for(let i=0;i<14;i++){
+      const sp=document.createElement('span');
+      sp.className='spark';
+      const ang=Math.random()*Math.PI*2, dist=45+Math.random()*55;
+      sp.style.setProperty('--x',(Math.cos(ang)*dist).toFixed(1)+'px');
+      sp.style.setProperty('--y',(Math.sin(ang)*dist).toFixed(1)+'px');
+      sp.style.animationDelay=(Math.random()*0.15).toFixed(2)+'s';
+      sp.style.width=sp.style.height=(8+Math.random()*10).toFixed(0)+'px';
+      el.appendChild(sp);
+      setTimeout(()=>sp.remove(),1200);
+    }
   }
   // Click ripple on tabs, nav links and buttons
   document.addEventListener('click',e=>{
